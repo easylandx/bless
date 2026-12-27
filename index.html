@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bless! Say something nice</title>
+<meta name="description" content="Tap a button and Bless! says something kind out loud. English and Spanish.">
+<meta name="theme-color" content="#ffdcea">
+<link rel="canonical" href="https://easylandx.github.io/bless/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Bless!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bless!">
+<meta property="og:title" content="Bless!">
+<meta property="og:description" content="Tap a button and Bless! says something kind out loud. English and Spanish.">
+<meta property="og:url" content="https://easylandx.github.io/bless/">
+<meta property="og:image" content="https://easylandx.github.io/bless/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bless! app icon and title">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://easylandx.github.io/bless/og.png">
+<meta name="claude:search" content="A one-screen soundboard of compliments and blessings. Tap a colored category button and the app reads a kind phrase aloud in English or Spanish. An info button explains how it works.">
+<style>
+:root{--ink:#2b1a12}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:system-ui,sans-serif;color:var(--ink);background:#ffdcea}
+main{height:100vh;height:100dvh;max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:12px}
+header{display:flex;gap:8px;align-items:center}
+h1{flex:1;font-size:2rem}
+button{font:inherit;font-weight:800;color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:#fff;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.s{min-width:48px;height:44px;border-radius:999px}
+#out{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(2rem,11vw,4.5rem);font-weight:900;overflow-wrap:anywhere}
+.boom{animation:boom .4s}@keyframes boom{0%{transform:scale(.3) rotate(-8deg)}60%{transform:scale(1.2) rotate(4deg)}}
+#mean{flex:none;min-height:2.6em;line-height:1.3;text-align:center;font-weight:700}
+#send{align-self:center;flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#25d366;text-decoration:none;font-weight:800;color:var(--ink);border:3px solid var(--ink)}
+#send svg{width:20px;height:20px;fill:var(--ink)}
+#send.off{visibility:hidden}
+#send:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#pads{flex:3;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:4px}
+#pads button{border-radius:24px;padding:0;font-size:clamp(.95rem,4.6vw,1.4rem);line-height:1.5}
+#pads span{display:block;font-size:1.6rem}
+#pads .cell{position:relative;display:grid;min-height:0;min-width:0}
+#pads .mini{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border-width:2px;font-size:.9rem;line-height:1;box-shadow:none;display:grid;place-items:center}
+#pads .mini:active{transform:scale(.92);box-shadow:none}
+footer{text-align:center;font-size:.75rem}
+dialog{width:min(560px,calc(100% - 24px));max-height:85vh;margin:auto;padding:18px 20px;border:3px solid var(--ink);border-radius:22px;background:#fff8d6;color:var(--ink);line-height:1.5}
+details h4{margin:0 0 6px}
+details{border-top:2px solid var(--ink);margin:0}
+summary{cursor:pointer;font-weight:800;padding:11px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1}
+details[open]>summary::after{content:"−"}
+details:last-of-type{border-bottom:2px solid var(--ink);margin-bottom:12px}
+dialog::backdrop{background:rgba(255,138,112,.7)}
+dialog h2,dialog h3,dialog p,dialog ul{margin-bottom:10px}dialog .s{float:right}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.tools{display:flex;gap:10px;flex:none}
+.tools>*{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:none}
+.tools>*:active{transform:scale(.94);box-shadow:none}
+#lang{border:2px solid #063b40;background:#fff;overflow:hidden;display:block;line-height:0}#lang svg{width:100%;height:100%;display:block}
+#share{background:#25d366;border:0}#share svg{width:24px;height:24px;fill:#fff}
+#info{background:#c6ff3d;color:#063b40;border:2px solid #063b40;font:italic 800 1.25rem/1 Georgia,serif}
+.tools>*:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:420px){.tools{gap:6px}.tools>*{width:38px;height:38px}}
+@media(max-height:640px){main{gap:6px}#pads{gap:8px}#pads button{line-height:1.2}#pads span{font-size:1.2rem}#mean{min-height:1.3em;font-size:.9rem}}
+#out{position:relative}#out.can{cursor:pointer}#out.can::after{content:"🔊";position:absolute;right:0;bottom:0;font-size:1.1rem}
+#pads{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+#pads button{font-size:clamp(.78rem,3.5vw,1.25rem);line-height:1.3;border-radius:20px}
+#pads button[data-c],#all{padding-top:18px}
+#pads .mini{top:4px;right:4px;width:30px;height:30px;font-size:.75rem;padding:0}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C32H6BV2R3');
+</script>
+</head>
+<body>
+<main>
+<header><svg viewBox="0 0 112 112" width="44" height="44" aria-hidden="true"><path d="M16 24H96V76H52L32 94V76H16Z" fill="#fff" stroke="#2b1a12" stroke-width="5" stroke-linejoin="round"/><text x="56" y="58" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" text-anchor="middle" fill="#2b1a12">♥</text></svg><h1>Bless!</h1><div class="tools"><button type="button" id="lang"></button><a id="share" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button type="button" id="info" aria-haspopup="dialog">i</button></div></header>
+<div id="out" tabindex="0" aria-live="polite"><svg viewBox="8 16 96 88" width="140" height="128" role="img" aria-label="Bless!"><path d="M16 24H96V76H52L32 94V76H16Z" fill="#fff" stroke="#2b1a12" stroke-width="5" stroke-linejoin="round"/><text x="56" y="58" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="40" text-anchor="middle" fill="#2b1a12">♥</text></svg></div>
+<p id="mean"></p>
+<a id="send" class="off" href="#"></a>
+<div id="pads">
+<button style="background:#8ee3c8" data-c="0"></button>
+<button style="background:#ffb454" data-c="1"></button>
+<button style="background:#ff8a70" data-c="2"></button>
+<button style="background:#ffc8dd" data-c="3"></button>
+<button style="background:#ffe0a3" data-c="4"></button>
+<button style="background:#c9e87a" data-c="5"></button>
+<button style="background:#d9c2ff" data-c="6"></button>
+<button style="background:#a9d8ff" data-c="7"></button>
+<button style="background:#fff" id="all"></button>
+</div>
+<footer>© <a href="https://easylandx.github.io" style="color:inherit">EasyLandX</a></footer>
+</main>
+<dialog id="help" aria-labelledby="htitle"><button class="s" id="close">✕</button><div id="hbody"></div></dialog>
+<script>
+const T={"en": {"voice": "en-US", "names": [["😊", "Sweet"], ["🌟", "Praise"], ["💪", "Cheer"], ["💖", "Love"], ["🙏", "Thanks"], ["🌈", "Wishes"], ["🕊️", "Blessings"], ["🎲", "Surprise"]], "w": [["You're lovely!", "What a sweetheart!", "You're a gem!", "You're a treasure!", "You have a kind heart!", "Your smile is contagious!", "You're a ray of sunshine!", "It's so nice to see you!", "You make people feel welcome!", "You're one of a kind!", "You make the world softer just by being in it.", "Someone out there is smiling right now because of you.", "You have the warmest heart I know.", "Being around you feels like sunshine.", "You bring out the best in everyone you meet."], ["Brilliant!", "Well done!", "You nailed it!", "You're amazing!", "That was fantastic!", "What a great idea!", "You're so talented!", "You should be proud!", "Top class!", "You make it look easy!", "You handled that like an absolute pro.", "Your talent and hard work really shine.", "Nobody could have done that better than you.", "You should be so proud of how far you've come.", "You are way stronger and smarter than you give yourself credit for."], ["You've got this!", "Keep going!", "I believe in you!", "One step at a time!", "You're stronger than you think!", "Tomorrow is a new day!", "Don't give up!", "You've done hard things before!", "It's okay to rest!", "I'm cheering for you!", "You've got this, one step at a time!", "Better days are already on their way to you.", "Take a deep breath, you are going to crush today.", "Even small progress is still moving forward.", "Sending you a massive burst of good energy right now!"], ["I love you!", "You mean the world to me!", "I'm so glad you exist!", "You're my favourite person!", "I'm here for you!", "Sending you a big hug!", "You make my day better!", "I miss you!", "You are enough!", "Home is wherever you are!", "You are deeply loved, just as you are.", "My favorite place in the world is wherever you are.", "Loving you is the easiest thing I have ever done.", "You mean more to me than words can ever say.", "I am so lucky to have you in my life."], ["Thank you!", "Thanks a million!", "You're a lifesaver!", "I really appreciate you!", "I couldn't have done it without you!", "Thank you for listening!", "You're so generous!", "Thanks for being you!", "That means a lot!", "I owe you a coffee!", "Thank you for always showing up when it matters.", "I really appreciate everything you do, big and small.", "Thank you for being my safe place.", "You made my day so much better, thank you.", "The world needs more people with your kindness."], ["Have a wonderful day!", "Sweet dreams!", "Good luck!", "Safe travels!", "Happy birthday!", "Get well soon!", "Enjoy your meal!", "Have a great weekend!", "Wishing you all the best!", "May your coffee be strong and your day be short!", "May your coffee always be hot and your pillow always be cool.", "Wishing you unexpected good news today.", "May every green light line up for you today.", "Wishing you deep rest, peaceful mornings, and loud laughs.", "May good luck follow you everywhere you go this week."], ["Bless you!", "God bless you!", "May peace be with you!", "May the road rise up to meet you!", "May your home be full of laughter!", "May you always have someone who loves you!", "May your troubles be small and your joys be many!", "May you sleep soundly and wake up hopeful!", "Blessings on you and yours!", "May good things find you today!", "Bless your kind soul and everything you touch today.", "May peace, health, and abundance fill your home.", "May you always be protected, guided, and surrounded by love.", "Sending a blessing of calm to quiet every worry in your mind.", "May life return all your kindness to you tenfold."]], "mute": "No voice available on this device.", "help": "<h2 id=\"htitle\">What is this app?</h2><p><b>Bless!</b> says something nice out loud. Tap a button, then share it with someone who needs it.</p><ul><li><b>Sweet:</b> kind words about someone.</li><li><b>Praise:</b> for a job well done.</li><li><b>Cheer:</b> for a hard day.</li><li><b>Love:</b> affection.</li><li><b>Thanks:</b> gratitude.</li><li><b>Wishes:</b> good wishes for any moment.</li><li><b>Blessings:</b> longer blessings.</li><li><b>Surprise:</b> any of the above.</li></ul><p>Tap the words to hear them again, or tap <b>Send this</b> to share them on WhatsApp.</p>"}, "es": {"voice": "es-ES", "names": [["😊", "Dulces"], ["🌟", "Elogios"], ["💪", "Ánimo"], ["💖", "Cariño"], ["🙏", "Gracias"], ["🌈", "Deseos"], ["🕊️", "Bendiciones"], ["🎲", "Sorpresa"]], "w": [["¡Qué majo eres!", "¡Eres un cielo!", "¡Eres un sol!", "¡Eres un tesoro!", "¡Qué buen corazón tienes!", "¡Tu sonrisa se contagia!", "¡Qué alegría verte!", "¡Eres encantador!", "¡Contigo todo es más fácil!", "¡Como tú no hay dos!", "Haces que el mundo sea más bonito solo con estar en él.", "Alguien está sonriendo ahora mismo gracias a ti.", "Tienes el corazón más bonito que conozco.", "Estar cerca de ti se siente como un rayo de sol.", "Sacas lo mejor de todas las personas que conoces."], ["¡Genial!", "¡Bien hecho!", "¡Lo has bordado!", "¡Eres increíble!", "¡Qué pasada!", "¡Qué buena idea!", "¡Qué talento tienes!", "¡Puedes estar orgulloso!", "¡Eres un crack!", "¡Olé tú!", "Lo has resuelto como un auténtico profesional.", "Tu talento y tu esfuerzo brillan de verdad.", "Nadie podría haberlo hecho mejor que tú.", "Deberías estar muy orgulloso de todo lo que has logrado.", "Eres mucho más fuerte y capaz de lo que crees."], ["¡Tú puedes!", "¡Sigue así!", "¡Creo en ti!", "¡Paso a paso!", "¡Eres más fuerte de lo que crees!", "¡Mañana será otro día!", "¡No te rindas!", "¡Ya has podido con cosas difíciles!", "¡Descansar también está bien!", "¡Mucho ánimo!", "¡Tú puedes con esto, paso a paso!", "Los días mejores ya vienen de camino hacia ti.", "Respira hondo, hoy te vas a comer el mundo.", "Incluso un paso pequeño sigue siendo avanzar.", "¡Te mando una dosis enorme de buena energía ahora mismo!"], ["¡Te quiero!", "¡Lo eres todo para mí!", "¡Qué suerte tenerte!", "¡Eres mi persona favorita!", "¡Aquí me tienes!", "¡Te mando un abrazo enorme!", "¡Me alegras el día!", "¡Te echo de menos!", "¡Vales muchísimo!", "¡Contigo me siento en casa!", "Se te quiere muchísimo, tal y como eres.", "Mi lugar favorito del mundo es donde estés tú.", "Quererte es lo más fácil que he hecho en mi vida.", "Significas para mí más de lo que las palabras pueden decir.", "Qué suerte tengo de tenerte en mi vida."], ["¡Gracias!", "¡Mil gracias!", "¡Me has salvado la vida!", "¡Te lo agradezco de corazón!", "¡Sin ti no lo habría logrado!", "¡Gracias por escucharme!", "¡Qué generoso eres!", "¡Gracias por ser como eres!", "¡Significa mucho para mí!", "¡Te debo un café!", "Gracias por estar siempre ahí cuando más importa.", "Valoro muchísimo todo lo que haces, lo grande y lo pequeño.", "Gracias por ser mi lugar seguro.", "Me has alegrado muchísimo el día, gracias.", "El mundo necesita más gente con tu bondad."], ["¡Que tengas un día precioso!", "¡Felices sueños!", "¡Mucha suerte!", "¡Buen viaje!", "¡Feliz cumpleaños!", "¡Que te mejores pronto!", "¡Buen provecho!", "¡Buen fin de semana!", "¡Que te vaya muy bien!", "¡Que el café te salga rico y el día se te pase volando!", "Que tu café esté siempre caliente y tu almohada siempre fresquita.", "Te deseo una buena noticia inesperada hoy.", "Que hoy se te pongan todos los semáforos en verde.", "Te deseo descanso profundo, mañanas tranquilas y muchas risas.", "Que la buena suerte te acompañe a donde vayas esta semana."], ["¡Salud!", "¡Que Dios te bendiga!", "¡Que la paz sea contigo!", "¡Ve con Dios!", "¡Que tu casa se llene de risas!", "¡Que nunca te falte quien te quiera!", "¡Que tus penas sean pocas y tus alegrías muchas!", "¡Que duermas bien y despiertes con ilusión!", "¡Bendiciones para ti y los tuyos!", "¡Que hoy te pasen cosas buenas!", "Bendita sea tu alma buena y todo lo que toques hoy.", "Que la paz, la salud y la abundancia llenen tu hogar.", "Que siempre estés protegido, guiado y rodeado de amor.", "Te mando una bendición de calma para silenciar cualquier preocupación.", "Que la vida te devuelva multiplicada por diez toda tu bondad."]], "mute": "Este dispositivo no tiene voz disponible.", "help": "<h2 id=\"htitle\">¿Para qué sirve?</h2><p><b>Bless!</b> dice algo bonito en voz alta. Toca un botón y compártelo con quien lo necesite.</p><ul><li><b>Dulces:</b> palabras amables.</li><li><b>Elogios:</b> para un trabajo bien hecho.</li><li><b>Ánimo:</b> para un día difícil.</li><li><b>Cariño:</b> afecto.</li><li><b>Gracias:</b> gratitud.</li><li><b>Deseos:</b> buenos deseos para cada momento.</li><li><b>Bendiciones:</b> bendiciones más largas.</li><li><b>Sorpresa:</b> cualquiera de las anteriores.</li></ul><p>Toca la frase para oírla otra vez, o pulsa <b>Enviar esto</b> para mandarla por WhatsApp.</p>"}};
+const M={en:{},es:{}};
+const FLAG = {
+es:`<svg viewBox="0 0 750 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect y="125" width="750" height="250" fill="#ffc400"/></svg>`,
+en:`<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="3"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>`};
+const $=i=>document.getElementById(i),pads=[...document.querySelectorAll("#pads [data-c]")],synth=window.speechSynthesis;
+const LOGO=$("out").innerHTML;
+let lang="en",last="",cur="";
+const PHONE=/iphone|ipad|ipod|android/i.test(navigator.userAgent),SITE="https://easylandx.github.io/bless/",CTA={en:"Say something nice with Bless!",es:"Di algo bonito con Bless!"};
+const waLink=text=>(PHONE?"whatsapp://send?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(text);
+const WA=$("share").innerHTML,send=$("send");
+if(!PHONE){send.target="_blank";send.rel="noopener"}
+function sendButton(){$("mean").textContent=M[lang][cur]||"";const off=!cur||playing!==null;send.classList.toggle("off",off);$("out").classList.toggle("can",!off);if(off)return;
+send.innerHTML=WA+(lang==="en"?"Send this":"Enviar esto");send.href=waLink(cur+" 💛\n"+CTA[lang]+" "+SITE)}
+send.onclick=()=>window.gtag?.("event","send_word",{word:cur,language:lang});
+try{if(localStorage.getItem("bless-lang")==="es")lang="es"}catch(e){}
+function draw(){const t=T[lang];document.documentElement.lang=lang;$("lang").innerHTML=FLAG[lang==="en"?"es":"en"];$("lang").title=lang==="en"?"Cambiar a español":"Switch to English";$("lang").setAttribute("aria-label",$("lang").title);
+const share=$("share"),msg=encodeURIComponent((lang==="en"?"Say something nice with Bless!":"Di algo bonito con Bless!")+" https://easylandx.github.io/bless/");
+share.title=lang==="en"?"Share on WhatsApp":"Compartir por WhatsApp";share.setAttribute("aria-label",share.title);
+if(/iphone|ipad|ipod|android/i.test(navigator.userAgent))share.href="whatsapp://send?text="+msg;
+else{share.href="https://web.whatsapp.com/send?text="+msg;share.target="_blank";share.rel="noopener"}
+pads.forEach((b,i)=>b.innerHTML=`<span aria-hidden="true">${t.names[i][0]}</span>${t.names[i][1]}`);
+allLabel();$("hbody").innerHTML=t.help;$("info").setAttribute("aria-label",lang==="en"?"Help":"Ayuda");$("close").setAttribute("aria-label",lang==="en"?"Close":"Cerrar")}
+let run=0,playing=null,utter; /* playing: null, "all" or a category number */
+const minis=pads.map((b,i)=>{const cell=document.createElement("div"),m=document.createElement("button");cell.className="cell";m.type="button";m.className="mini";b.before(cell);cell.append(b,m);m.onclick=()=>playAll(i);return m});
+function allLabel(){sendButton();const on=playing==="all",en=lang==="en";$("all").innerHTML=`<span aria-hidden="true">${on?"⏹️":"▶️"}</span>${en?(on?"Stop":"Play all"):(on?"Parar":"Todos")}`;
+minis.forEach((m,i)=>{const p=playing===i,name=T[lang].names[i][1];m.textContent=p?"■":"▶";m.title=(p?(en?"Stop ":"Parar "):(en?"Play all: ":"Escuchar todos: "))+name;m.setAttribute("aria-label",m.title)})}
+function stop(){run++;playing=null;synth?.cancel();allLabel()}
+function show(word){cur=word.replace(" 🔇","");sendButton();const o=$("out");o.textContent=word;o.style.fontSize=word.length>24?"clamp(1.2rem,6.5vw,2.4rem)":"";o.classList.remove("boom");void o.offsetWidth;for(let z=parseFloat(getComputedStyle(o).fontSize);z>11&&o.scrollHeight>o.clientHeight+1;)o.style.fontSize=(z-=1)+"px";o.classList.add("boom")}
+function speak(word,done){if(!synth){show(word+" 🔇");if(done)setTimeout(done,900);return}
+const t=T[lang],u=utter=new SpeechSynthesisUtterance(word.replace("¡",""));u.lang=t.voice;
+const v=synth.getVoices().find(v=>v.lang.replace("_","-")===t.voice)||synth.getVoices().find(v=>v.lang.startsWith(lang));if(v)u.voice=v;
+u.rate=0.95;if(done)u.onend=u.onerror=done;synth.speak(u)}
+function playAll(c="all"){const same=playing===c;stop();if(same)return;playing=c;allLabel();const id=run,w=T[lang].w,list=[...new Set(c==="all"||c===7?w.flat():w[c])];
+if(c===7)for(let k=list.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[list[k],list[j]]=[list[j],list[k]]}let i=0;
+(function next(){if(id!==run)return;if(i===list.length){stop();return}const w=list[i++];show(w);speak(w,()=>setTimeout(next,200))})()}
+function say(c){stop();const t=T[lang],list=(c<7?t.w[c]:t.w.flat()).filter(w=>w!==last),word=list[Math.random()*list.length|0];
+last=word;show(word);speak(word);navigator.vibrate?.(60)}
+const replay=()=>{if(cur&&playing===null){const w=cur;show(w);speak(w)}};
+$("out").onclick=replay;$("out").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();replay()}};
+pads.forEach(b=>b.onclick=()=>say(+b.dataset.c));
+$("all").onclick=()=>playAll();
+$("lang").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("bless-lang",lang)}catch(e){}cur="";stop();$("out").innerHTML=LOGO;draw()};
+$("info").onclick=()=>{$("help").showModal();$("help").scrollTop=0};
+$("close").onclick=()=>$("help").close();
+$("help").onclick=e=>{if(e.target===$("help"))$("help").close()};
+synth?.getVoices();draw();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
