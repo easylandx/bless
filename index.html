@@ -74,6 +74,8 @@ dialog h2,dialog h3,dialog p,dialog ul{margin-bottom:10px}dialog .s{float:right}
 #pads button{font-size:clamp(.78rem,3.5vw,1.25rem);line-height:1.3;border-radius:20px}
 #pads button[data-c],#all{padding-top:18px}
 #pads .mini{top:4px;right:4px;width:30px;height:30px;font-size:.75rem;padding:0}
+#nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:4px}
+#nav .s{width:64px;flex:none;font-size:1.2rem;user-select:none;-webkit-user-select:none}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
@@ -89,7 +91,7 @@ dialog h2,dialog h3,dialog p,dialog ul{margin-bottom:10px}dialog .s{float:right}
 <header><svg viewBox="0 0 112 112" width="44" height="44" aria-hidden="true"><path d="M34 24H78C88 24 96 32 96 42V58C96 68 88 76 78 76H52L32 94V76C23 75 16 68 16 58V42C16 32 24 24 34 24Z" fill="#fff" stroke="#2b1a12" stroke-width="5" stroke-linejoin="round"/><path d="M56 68C50 63 39 55 39 46C39 40 43 36 48 36C52 36 55 38 56 41C57 38 60 36 64 36C69 36 73 40 73 46C73 55 62 63 56 68Z" fill="#ff4d7d"/></svg><h1>Bless!</h1><div class="tools"><button type="button" id="lang"></button><a id="share" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button type="button" id="info" aria-haspopup="dialog">i</button></div></header>
 <div id="out" tabindex="0" aria-live="polite"><svg viewBox="8 16 96 88" width="140" height="128" role="img" aria-label="Bless!"><path d="M34 24H78C88 24 96 32 96 42V58C96 68 88 76 78 76H52L32 94V76C23 75 16 68 16 58V42C16 32 24 24 34 24Z" fill="#fff" stroke="#2b1a12" stroke-width="5" stroke-linejoin="round"/><path d="M56 68C50 63 39 55 39 46C39 40 43 36 48 36C52 36 55 38 56 41C57 38 60 36 64 36C69 36 73 40 73 46C73 55 62 63 56 68Z" fill="#ff4d7d"/></svg></div>
 <p id="mean"></p>
-<a id="send" class="off" href="#"></a>
+<div id="nav"><button type="button" class="s" id="prev">◀︎</button><a id="send" class="off" href="#"></a><button type="button" class="s" id="next">▶︎</button></div>
 <div id="pads">
 <button style="background:#8ee3c8" data-c="0"></button>
 <button style="background:#ffb454" data-c="1"></button>
@@ -127,8 +129,8 @@ share.title=lang==="en"?"Share on WhatsApp":"Compartir por WhatsApp";share.setAt
 if(/iphone|ipad|ipod|android/i.test(navigator.userAgent))share.href="whatsapp://send?text="+msg;
 else{share.href="https://web.whatsapp.com/send?text="+msg;share.target="_blank";share.rel="noopener"}
 pads.forEach((b,i)=>b.innerHTML=`<span aria-hidden="true">${t.names[i][0]}</span>${t.names[i][1]}`);
-allLabel();$("hbody").innerHTML=t.help;$("info").setAttribute("aria-label",lang==="en"?"Help":"Ayuda");$("close").setAttribute("aria-label",lang==="en"?"Close":"Cerrar")}
-let run=0,playing=null,utter; /* playing: null, "all" or a category number */
+allLabel();$("prev").setAttribute("aria-label",lang==="en"?"Previous phrase":"Frase anterior");$("next").setAttribute("aria-label",lang==="en"?"Next phrase":"Frase siguiente");$("hbody").innerHTML=t.help;$("info").setAttribute("aria-label",lang==="en"?"Help":"Ayuda");$("close").setAttribute("aria-label",lang==="en"?"Close":"Cerrar")}
+let run=0,playing=null,cat="all",utter; /* playing: null, "all" or a category number */
 const minis=pads.map((b,i)=>{const cell=document.createElement("div"),m=document.createElement("button");cell.className="cell";m.type="button";m.className="mini";b.before(cell);cell.append(b,m);m.onclick=()=>playAll(i);return m});
 function allLabel(){sendButton();const on=playing==="all",en=lang==="en";$("all").innerHTML=`<span aria-hidden="true">${on?"⏹️":"▶️"}</span>${en?(on?"Stop":"Play all"):(on?"Parar":"Todos")}`;
 minis.forEach((m,i)=>{const p=playing===i,name=T[lang].names[i][1];m.textContent=p?"■":"▶";m.title=(p?(en?"Stop ":"Parar "):(en?"Play all: ":"Escuchar todos: "))+name;m.setAttribute("aria-label",m.title)})}
@@ -138,11 +140,15 @@ function speak(word,done){if(!synth){show(word+" 🔇");if(done)setTimeout(done,
 const t=T[lang],u=utter=new SpeechSynthesisUtterance(word.replace("¡",""));u.lang=t.voice;
 const v=synth.getVoices().find(v=>v.lang.replace("_","-")===t.voice)||synth.getVoices().find(v=>v.lang.startsWith(lang));if(v)u.voice=v;
 u.rate=0.95;if(done)u.onend=u.onerror=done;synth.speak(u)}
-function playAll(c="all"){const same=playing===c;stop();if(same)return;playing=c;allLabel();const id=run,w=T[lang].w,list=[...new Set(c==="all"||c===7?w.flat():w[c])];
+function playAll(c="all"){const same=playing===c;stop();if(same)return;playing=c;cat=c===7?"all":c;allLabel();const id=run,w=T[lang].w,list=[...new Set(c==="all"||c===7?w.flat():w[c])];
 if(c===7)for(let k=list.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[list[k],list[j]]=[list[j],list[k]]}let i=0;
 (function next(){if(id!==run)return;if(i===list.length){stop();return}const w=list[i++];show(w);speak(w,()=>setTimeout(next,200))})()}
-function say(c){stop();const t=T[lang],list=(c<7?t.w[c]:t.w.flat()).filter(w=>w!==last),word=list[Math.random()*list.length|0];
+function say(c){stop();cat=c<7?c:"all";const t=T[lang],list=(c<7?t.w[c]:t.w.flat()).filter(w=>w!==last),word=list[Math.random()*list.length|0];
 last=word;show(word);speak(word);navigator.vibrate?.(60)}
+/* Step through the last chosen button's phrases, or all of them */
+function step(d){const w=T[lang].w,list=[...new Set(cat==="all"?w.flat():w[cat])],n=list.length,i=list.indexOf(cur),word=list[i<0?(d>0?0:n-1):(i+d+n)%n];stop();last=word;show(word);$("out").classList.remove("boom");speak(word)}
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{if($("help").open||e.altKey||e.ctrlKey||e.metaKey||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;e.preventDefault();step(e.key==="ArrowLeft"?-1:1)});
 const replay=()=>{if(cur&&playing===null){const w=cur;show(w);speak(w)}};
 $("out").onclick=replay;$("out").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();replay()}};
 pads.forEach(b=>b.onclick=()=>say(+b.dataset.c));
